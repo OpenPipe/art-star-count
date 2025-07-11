@@ -1,0 +1,8 @@
+{
+  "name": "art-star-count",
+  "version": "1.0.0",
+  "description": "Display GitHub star count for OpenPipe/ART repository",
+  "scripts": {
+    "dev": "python -m http.server 8000"
+  }
+}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART Star Count</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        
+        .container {
+            text-align: center;
+            background: white;
+            padding: 3rem 4rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-5px);
+        }
+        
+        h1 {
+            color: #2d3748;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+        
+        .star-count {
+            font-size: 5rem;
+            font-weight: 700;
+            color: #4a5568;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .star-icon {
+            color: #f6e05e;
+            font-size: 4rem;
+        }
+        
+        .loading {
+            color: #718096;
+            font-size: 3rem;
+        }
+        
+        .error {
+            color: #e53e3e;
+            font-size: 1.5rem;
+        }
+        
+        .refresh-info {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+        
+        .github-link {
+            margin-top: 1.5rem;
+            display: inline-block;
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s ease;
+        }
+        
+        .github-link:hover {
+            color: #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>ART Star Count</h1>
+        <div class="star-count" id="starCount">
+            <span class="loading">Loading...</span>
+        </div>
+        <a href="https://github.com/OpenPipe/ART" target="_blank" class="github-link">
+            View on GitHub →
+        </a>
+        <div class="refresh-info">Auto-refreshes every 30 seconds</div>
+    </div>
+
+    <script>
+        const REPO_API_URL = 'https://api.github.com/repos/OpenPipe/ART';
+        const REFRESH_INTERVAL = 30000; // 30 seconds
+        
+        async function fetchStarCount() {
+            const starCountElement = document.getElementById('starCount');
+            
+            try {
+                const response = await fetch(REPO_API_URL);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const stars = data.stargazers_count;
+                
+                starCountElement.innerHTML = `
+                    <span class="star-icon">⭐</span>
+                    <span>${stars.toLocaleString()}</span>
+                `;
+            } catch (error) {
+                console.error('Error fetching star count:', error);
+                starCountElement.innerHTML = '<span class="error">Error loading star count</span>';
+            }
+        }
+        
+        // Fetch on page load
+        fetchStarCount();
+        
+        // Set up auto-refresh
+        setInterval(fetchStarCount, REFRESH_INTERVAL);
+    </script>
+</body>
+</html>
